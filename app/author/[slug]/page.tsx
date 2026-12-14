@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Masthead from "@/components/Masthead";
 import PostCard from "@/components/PostCard";
-import { getAuthor, listPosts } from "@/lib/db";
+import { getAuthor, listPosts, authors } from "@/lib/db";
+/** Pre-render every page at build time (used by the static GitHub Pages export). */
+export const generateStaticParams = () => authors().map((a) => ({ slug: a.slug }));
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata { const a = getAuthor(params.slug); return a ? { title: a.name, description: a.bio } : {}; }
 export default function Author({ params }: { params: { slug: string } }) {
   const a = getAuthor(params.slug); if (!a) notFound();

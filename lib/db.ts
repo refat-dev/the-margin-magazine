@@ -59,7 +59,7 @@ export interface Post {
 const SELECT = `SELECT p.*, c.name AS category, c.slug AS category_slug, a.name AS author, a.slug AS author_slug, a.color AS author_color
   FROM posts p JOIN categories c ON c.id = p.category_id JOIN authors a ON a.id = p.author_id`;
 
-export const readMins = (body: string) => Math.max(2, Math.round(body.split(/\s+/).length / 220));
+export { readMins } from "./format";
 
 export function listPosts(opts: { category?: string; author?: string; q?: string; page?: number; per?: number; includeDrafts?: boolean } = {}) {
   const where: string[] = [], params: unknown[] = [];
@@ -85,4 +85,4 @@ export const getAuthor = (slug: string) => db().prepare("SELECT * FROM authors W
 export const addView = (id: number) => db().prepare("UPDATE posts SET views = views + 1 WHERE id = ?").run(id);
 
 export const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_-]+/g, "-").slice(0, 80);
-export const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+export { fmtDate } from "./format";

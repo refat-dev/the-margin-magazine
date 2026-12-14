@@ -5,7 +5,7 @@
  */
 import Link from "next/link";
 import type { Post } from "@/lib/db";
-import { fmtDate, readMins } from "@/lib/db";
+import { fmtDate, readMins } from "@/lib/format";
 
 export function Cover({ p, className = "" }: { p: Pick<Post, "cover" | "id" | "title">; className?: string }) {
   const r = (n: number) => ((p.id * 9301 + n * 49297) % 233280) / 233280;

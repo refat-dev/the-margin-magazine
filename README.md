@@ -1,4 +1,25 @@
-# The Margin — Blogging & Editorial Website (Website 10)
+# The Margin — Blogging & Editorial Website 
+
+> **Live demo:** https://refat-dev.github.io/the-margin-magazine/  
+> **Repository:** https://github.com/refat-dev/the-margin-magazine
+
+## GitHub Pages deployment
+
+The live demo is a static build published from the `gh-pages` branch:
+
+```bash
+npm install
+npm run build:pages   # static build for https://refat-dev.github.io/the-margin-magazine/
+```
+
+`build:pages` builds the site under the `/the-margin-magazine/` base path and runs `scripts/gh-pages.mjs`, which prefixes the base path and adds `scripts/gh-shim.js`.
+
+GitHub Pages can't run server code, so on the live demo the shim handles the `/api/*` calls in the browser. Forms, validation and the other flows still work, but the data is saved in your browser's localStorage, and every message says "(Demo mode: saved in your browser.)". To store real submissions on a server, deploy the normal Node build (`npm run build` + `npm start`), as described below.
+
+## Editor CMS
+
+The editor dashboard (`/admin`: login, writing and editing articles, subscribers, CSV export) needs the Node server and the SQLite database. It is not available on the static GitHub Pages demo. To use it, self-host with `npm run build && npm start` (see the environment variables in `.env.example`).
+
 
 A full-stack editorial magazine with a built-in **CMS / admin dashboard**, **authentication**, a **SQLite database**, search and filtering, author profiles, related posts, an RSS feed and **newsletter subscriptions**.
 

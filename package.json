@@ -2,9 +2,16 @@
   "name": "the-margin-editorial",
   "version": "1.0.0",
   "private": true,
-  "description": "The Margin — editorial blog & magazine with admin CMS. Next.js + TypeScript + Tailwind + SQLite (node:sqlite) + Framer Motion + GSAP.",
-  "engines": { "node": ">=22.13" },
-  "scripts": { "dev": "next dev -p 3010", "build": "next build", "start": "next start -p ${PORT:-3010}" },
+  "description": "The Margin \u2014 editorial blog & magazine with admin CMS. Next.js + TypeScript + Tailwind + SQLite (node:sqlite) + Framer Motion + GSAP.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "next dev -p 3010",
+    "build": "next build",
+    "start": "next start -p ${PORT:-3010}",
+    "build:pages": "node scripts/next-pages-build.mjs /the-margin-magazine app/admin"
+  },
   "dependencies": {
     "@fontsource/inter": "^5.0.0",
     "@fontsource/playfair-display": "^5.0.0",
@@ -15,5 +22,13 @@
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
-  "devDependencies": { "@types/node": "^22.7.0", "@types/react": "^18.3.3", "@types/react-dom": "^18.3.0", "autoprefixer": "^10.4.19", "postcss": "^8.4.38", "tailwindcss": "^3.4.4", "typescript": "^5.5.0" }
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.4",
+    "typescript": "^5.5.0"
+  }
 }

@@ -2,7 +2,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { addView, fmtDate, getAuthor, getPost, readMins, relatedPosts } from "@/lib/db";
+import { addView, fmtDate, getAuthor, getPost, readMins, relatedPosts, listPosts } from "@/lib/db";
+/** Pre-render every page at build time (used by the static GitHub Pages export). */
+export const generateStaticParams = () => listPosts({ per: 500 }).rows.map((p) => ({ slug: p.slug }));
 import { headings, render } from "@/lib/markdown";
 import PostCard, { Cover } from "@/components/PostCard";
 import { Progress, Share } from "@/components/ArticleChrome";
@@ -16,7 +18,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function Article({ params }: { params: { slug: string } }) {
   const p = getPost(params.slug);
   if (!p || !p.published) notFound();
-  addView(p.id);
+  if (!process.env.PAGES_BASE) addView(p.id); // view counter only on the live server
   const a = getAuthor(p.author_slug)!;
   const toc = headings(p.body);
   const jsonLd = { "@context": "https://schema.org", "@type": "NewsArticle", headline: p.title, description: p.dek, datePublished: p.published_at, dateModified: p.updated_at, author: { "@type": "Person", name: p.author } };

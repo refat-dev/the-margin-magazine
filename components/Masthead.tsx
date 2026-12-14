@@ -4,7 +4,7 @@
  * (GSAP), the rules draw outward, and today's date + edition appear.
  */
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 export default function Masthead({ compact = false }: { compact?: boolean }) {
@@ -17,11 +17,13 @@ export default function Masthead({ compact = false }: { compact?: boolean }) {
     }, ref);
     return () => ctx.revert();
   }, [compact]);
-  const date = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  // Today's date is filled in on the client so static builds never show the build date.
+  const [date, setDate] = useState("");
+  useEffect(() => setDate(new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })), []);
   return (
     <div ref={ref} className="container pt-6 text-center">
       <div className="flex items-center justify-between font-sans text-[11px] uppercase tracking-widest text-mute">
-        <span suppressHydrationWarning>{date}</span><span className="hidden sm:inline">Independent · Reader-funded · Ad-free</span><span>Est. 2021</span>
+        <span className="min-w-[1px]">{date}</span><span className="hidden sm:inline">Independent · Reader-funded · Ad-free</span><span>Est. 2021</span>
       </div>
       <div className="mh-rule mt-3 h-px origin-center bg-ink" />
       <Link href="/" aria-label="The Margin — home" className="block overflow-hidden py-3">

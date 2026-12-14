@@ -5,7 +5,7 @@ import { categories } from "@/lib/db";
 import SiteNav from "@/components/SiteNav";
 import NewsletterForm from "@/components/NewsletterForm";
 
-export const dynamic = "force-dynamic"; // content is edited live in the CMS
+export const dynamic = "force-static"; // content is edited live in the CMS
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3010"),
   title: { default: "The Margin — Independent Journalism on Technology, Cities, Science & Culture", template: "%s · The Margin" },
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="font-sans text-sm"><p className="kicker mb-4">Sections</p><ul className="space-y-2">{cats.map((c) => <li key={c.slug}><Link className="text-paper/70 hover:text-paper" href={`/category/${c.slug}`}>{c.name}</Link></li>)}</ul></div>
             <div className="font-sans text-sm"><p className="kicker mb-4">The Margin</p><ul className="space-y-2 text-paper/70">
               <li><Link href="/about" className="hover:text-paper">About & contact</Link></li><li><Link href="/blog" className="hover:text-paper">All articles</Link></li>
-              <li><Link href="/newsletter" className="hover:text-paper">Newsletter</Link></li><li><Link href="/rss.xml" className="hover:text-paper">RSS feed</Link></li><li><Link href="/admin" className="hover:text-paper">Editor login</Link></li></ul></div>
+              <li><Link href="/newsletter" className="hover:text-paper">Newsletter</Link></li><li><a href="/rss.xml" className="hover:text-paper">RSS feed</a></li><li><Link href="/admin" className="hover:text-paper">Editor login</Link></li></ul></div>
           </div>
           <p className="container border-t border-paper/15 py-6 font-sans text-xs text-paper/50">© {new Date().getFullYear()} The Margin Media. All rights reserved.</p>
         </footer>

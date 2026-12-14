@@ -1,0 +1,22 @@
+[
+  [
+    "app/layout.tsx",
+    "export const dynamic = \"force-dynamic\";",
+    "export const dynamic = \"force-static\";"
+  ],
+  [
+    "app/rss.xml/route.ts",
+    "export const dynamic = \"force-dynamic\";",
+    "export const dynamic = \"force-static\";"
+  ],
+  [
+    "app/sitemap.ts",
+    "export const dynamic = \"force-dynamic\";",
+    "export const dynamic = \"force-static\";"
+  ],
+  [
+    "app/layout.tsx",
+    "<li><Link href=\"/admin\" className=\"hover:text-paper\">Editor login</Link></li>",
+    "<li><a href=\"https://github.com/refat-dev/the-margin-magazine#editor-cms\" className=\"hover:text-paper\">Editor CMS (self-host)</a></li>"
+  ]
+]
