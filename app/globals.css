@@ -1,0 +1,35 @@
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/playfair-display/900.css";
+@import "@fontsource/playfair-display/700-italic.css";
+@import "@fontsource/source-serif-4/400.css";
+@import "@fontsource/source-serif-4/600.css";
+@import "@fontsource/source-serif-4/400-italic.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-red; }
+  ::selection { @apply bg-red text-white; }
+}
+@layer components {
+  .kicker { @apply font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-red; }
+  .rule { @apply border-t border-ink; }
+  .btn { @apply inline-flex items-center justify-center gap-2 bg-ink px-5 py-3 font-sans text-sm font-semibold text-paper transition hover:bg-red disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 border border-ink px-5 py-3 font-sans text-sm font-semibold transition hover:bg-ink hover:text-paper; }
+  .input { @apply w-full border border-rule bg-white px-3 py-2.5 font-sans text-sm outline-none transition focus:border-ink; }
+  .headline-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s cubic-bezier(.2,.8,.2,1); }
+  .group:hover .headline-link, .headline-link:hover { background-size: 100% 1px; }
+}
+/* Article typography */
+.article-body { @apply font-serif text-[1.2rem] leading-[1.75] text-[#222]; }
+.article-body p { @apply mb-6; }
+.article-body > p:first-of-type::first-letter { @apply float-left mr-2 mt-1 font-display text-7xl font-black leading-[0.8] text-red; }
+.article-body h2 { @apply mb-4 mt-12 scroll-mt-24 font-display text-3xl font-bold text-ink; }
+.article-body blockquote { @apply my-10 border-l-4 border-red pl-6 font-display text-3xl italic leading-snug text-ink; }
+.article-body a { @apply text-red underline underline-offset-2; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

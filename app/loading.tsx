@@ -1,0 +1,1 @@
+export default function Loading() { return <div className="container py-24" role="status" aria-label="Loading"><div className="h-10 w-2/3 animate-pulse bg-rule" /><div className="mt-6 h-4 w-1/2 animate-pulse bg-rule" /></div>; }
