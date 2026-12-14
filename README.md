@@ -60,3 +60,24 @@ npm run dev                    # http://localhost:3010   (admin: /admin)
 npm run build && npm start
 ```
 Deploy to a Node host with a persistent disk (Render, Railway, Fly.io or a VPS) so the SQLite file survives restarts. Node may print an "ExperimentalWarning" for SQLite; this is expected.
+
+## Photography
+
+All photos are free images from [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license) and served from the Unsplash CDN in WebP/AVIF with responsive `srcset` and lazy loading. They are listed in `lib/images.ts`; replace the ids there to use your own photos.
+
+| Image | Photographer (Unsplash) | File |
+|---|---|---|
+| Library seating area with bookshelves and tables | [@pecko](https://unsplash.com/@pecko) | [image](https://images.unsplash.com/photo-1758885698366-47d44c6ec6ba) |
+| Technician in gloves repairing a smartphone | [@vi_kalinka](https://unsplash.com/@vi_kalinka) | [image](https://images.unsplash.com/photo-1639776738932-956082f0b704) |
+| Humpback whale swimming beneath the surface | [@otsapp](https://unsplash.com/@otsapp) | [image](https://images.unsplash.com/photo-1698551007683-7226dc6f4e85) |
+| Empty office on a quiet day | [@razlanisme](https://unsplash.com/@razlanisme) | [image](https://images.unsplash.com/photo-1542081403278-ba5973c25c7a) |
+| Woman reading a book on a sofa | [@priscilladupreez](https://unsplash.com/@priscilladupreez) | [image](https://images.unsplash.com/photo-1581832097375-e95cc1fcb3d9) |
+| People walking beside a city river among towers | [@mirrors_are_more_fun](https://unsplash.com/@mirrors_are_more_fun) | [image](https://images.unsplash.com/photo-1687779176476-55920ac3f400) |
+| Vintage typewriter on a wooden desk | [@markuswinkler](https://unsplash.com/@markuswinkler) | [image](https://images.unsplash.com/photo-1586339949916-3e9457bef6d3) |
+| Woman gazing out of a window through the blinds | [@joshrh19](https://unsplash.com/@joshrh19) | [image](https://images.unsplash.com/photo-1520350094754-f0fdcac35c1c) |
+| Woman on a video call with her team | [@bluestonex_apphaus](https://unsplash.com/@bluestonex_apphaus) | [image](https://images.unsplash.com/photo-1760346546839-aced24accdff) |
+| Film camera on a tripod | [@sharegrid](https://unsplash.com/@sharegrid) | [image](https://images.unsplash.com/photo-1533247126815-e24374cdcc21) |
+| Portrait of Maya Chen | [@palmariannika](https://unsplash.com/@palmariannika) | [image](https://images.unsplash.com/photo-1581065178047-8ee15951ede6) |
+| Portrait of Idris Bello | [@leilaniangel](https://unsplash.com/@leilaniangel) | [image](https://images.unsplash.com/photo-1566492031773-4f4e44671857) |
+| Portrait of Sofia Lind | [@michaeldam](https://unsplash.com/@michaeldam) | [image](https://images.unsplash.com/photo-1494790108377-be9c29b29330) |
+| Portrait of Arjun Rao | [@tanmayabhaymahajan](https://unsplash.com/@tanmayabhaymahajan) | [image](https://images.unsplash.com/photo-1774437676976-655ad890b6ff) |

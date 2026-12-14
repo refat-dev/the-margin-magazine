@@ -9,6 +9,7 @@ import { headings, render } from "@/lib/markdown";
 import PostCard, { Cover } from "@/components/PostCard";
 import { Progress, Share } from "@/components/ArticleChrome";
 import NewsletterForm from "@/components/NewsletterForm";
+import Avatar from "@/components/Avatar";
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = getPost(params.slug);
@@ -32,7 +33,7 @@ export default function Article({ params }: { params: { slug: string } }) {
         <p className="mx-auto mt-5 max-w-2xl font-serif text-xl italic text-mute">{p.dek}</p>
         <p className="mt-6 font-sans text-xs uppercase tracking-wider text-mute">By <Link href={`/author/${p.author_slug}`} className="text-ink hover:text-red">{p.author}</Link> · {fmtDate(p.published_at)} · {readMins(p.body)} min read</p>
       </header>
-      <Cover p={p} className="container mt-10 aspect-[21/9] max-w-6xl" />
+      <Cover p={p} priority w={1400} className="container mt-10 aspect-[21/9] max-w-6xl" />
       <div className="container mt-12 grid max-w-6xl gap-12 lg:grid-cols-[200px_1fr_200px]">
         <aside className="hidden lg:block">
           {toc.length > 0 && <nav aria-label="In this article" className="sticky top-24 font-sans text-sm"><p className="kicker mb-3">In this article</p><ol className="space-y-2 border-l border-rule pl-4">{toc.map((h) => <li key={h.id}><a href={`#${h.id}`} className="text-mute hover:text-red">{h.text}</a></li>)}</ol></nav>}
@@ -41,7 +42,7 @@ export default function Article({ params }: { params: { slug: string } }) {
           <div className="article-body" dangerouslySetInnerHTML={{ __html: render(p.body) }} />
           <div className="mt-10 border-t border-rule pt-6"><Share title={p.title} /></div>
           <div className="mt-10 flex gap-5 border-y border-ink py-8">
-            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full font-display text-2xl font-black text-white" style={{ background: a.color }}>{a.name.split(" ").map((x) => x[0]).join("")}</span>
+            <Avatar a={a} className="h-16 w-16 rounded-full text-2xl" px={128} />
             <div><p className="font-sans text-xs uppercase tracking-wider text-mute">About the author</p><Link href={`/author/${a.slug}`} className="font-display text-2xl font-bold hover:text-red">{a.name}</Link><p className="mt-1 font-serif text-mute">{a.bio}</p></div>
           </div>
         </div>

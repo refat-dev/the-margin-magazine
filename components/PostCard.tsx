@@ -6,9 +6,19 @@
 import Link from "next/link";
 import type { Post } from "@/lib/db";
 import { fmtDate, readMins } from "@/lib/format";
+import { coverPhotos, photoUrl } from "@/lib/images";
 
-export function Cover({ p, className = "" }: { p: Pick<Post, "cover" | "id" | "title">; className?: string }) {
+export function Cover({ p, className = "", priority = false, w = 900 }: { p: Pick<Post, "cover" | "id" | "title"> & { slug?: string }; className?: string; priority?: boolean; w?: number }) {
   const r = (n: number) => ((p.id * 9301 + n * 49297) % 233280) / 233280;
+  const photo = p.slug ? coverPhotos[p.slug] : undefined;
+  // Seeded articles have an Unsplash photo; new CMS articles use the generated colour cover.
+  if (photo) return (
+    <div className={`relative overflow-hidden ${className}`} style={{ background: p.cover }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={photoUrl(photo, w)} srcSet={[w / 2, w, w * 2].map((x) => `${photoUrl(photo, Math.round(x))} ${Math.round(x)}w`).join(", ")} sizes="(max-width: 768px) 100vw, 60vw"
+        alt={photo.alt} loading={priority ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+    </div>
+  );
   return (
     <div className={`relative overflow-hidden ${className}`} style={{ background: p.cover }} role="img" aria-label={`Illustration for “${p.title}”`}>
       <span className="absolute rounded-full bg-white/15 transition-transform duration-700 group-hover:scale-110" style={{ width: `${50 + r(1) * 40}%`, aspectRatio: "1", left: `${r(2) * 60}%`, top: `${-20 + r(3) * 40}%` }} />
